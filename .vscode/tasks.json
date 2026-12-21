@@ -118,31 +118,14 @@
     {
       "label": "Start Android emulator",
       "type": "shell",
-      "command": "${env:HOME}/Android/Sdk/emulator/emulator",
-      "args": [
-        "-avd",
-        "$EMULATOR_DEVICE_NAME",
-        "-no-snapshot"
-      ],
-      "options": {
-        "env": {
-          "ADB_COMMAND": "${env:HOME}/Android/Sdk/platform-tools/adb",
-          "EMULATOR_COMMAND": "${env:HOME}/Android/Sdk/emulator/emulator",
-          "EMULATOR_DEVICE_NAME": "Medium_Phone"
-        }
+      "command": "${workspaceFolder}/scripts/start_emulator.sh",
+      "args": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "close": true
       },
-      "isBackground": true,
-      "problemMatcher": {
-        "owner": "android-emulator",
-        "pattern": {
-          "regexp": "^$"
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": ".*",
-          "endsPattern": "INFO.*Boot completed.*"
-        }
-      }
+      "problemMatcher": []
     },
     {
       "label": "Wait for Android emulator",
