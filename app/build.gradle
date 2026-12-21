@@ -21,7 +21,11 @@ plugins {
 
 android {
     namespace = "com.asptechinc.daymark"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.asptechinc.daymark"
