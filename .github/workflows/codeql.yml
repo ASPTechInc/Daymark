@@ -38,6 +38,12 @@ jobs:
           languages: java-kotlin
           build-mode: manual
 
+      # The CodeQL Kotlin extractor lags behind Kotlin releases (it refuses 2.5.0; it accepts versions below 2.4.30).
+      # Build with the newest supported Kotlin for analysis only; the app itself keeps the version in libs.versions.toml.
+      # Remove this step once CodeQL supports the project's Kotlin version.
+      - name: Pin Kotlin to a version CodeQL supports
+        run: sed -i 's/^kotlin = ".*"/kotlin = "2.4.20"/' gradle/libs.versions.toml
+
       # CodeQL traces this build to extract the Java and Kotlin sources.
       # --no-build-cache and --rerun-tasks make sure every source file is really compiled.
       - name: Build with Gradle
