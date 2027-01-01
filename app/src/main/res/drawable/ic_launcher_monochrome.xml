@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The arrow and clock hands only. Themed home screens (Android 13 and later) use the
+     shape and choose the colours. The group scales the 1024 px logo and centres it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.0654"
+        android:scaleY="0.0654"
+        android:translateX="21.43"
+        android:translateY="19.99">
+        <path
+            android:pathData="M233,520 A326,326 0 1 1 328.5,750.5"
+            android:strokeWidth="82"
+            android:strokeColor="#FFFFFFFF" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M70,520 L396,520 L233,690 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M516,351 L579,351 L579,531 L722,615 L690,667 L516,565 Z" />
+    </group>
+</vector>
