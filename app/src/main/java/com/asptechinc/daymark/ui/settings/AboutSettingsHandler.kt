@@ -38,8 +38,9 @@ class AboutSettingsHandler(
     fun showVersionDialogue() {
         MaterialAlertDialogBuilder(fragment.requireContext())
             .setTitle(R.string.settings_label_app_version)
-            .setMessage("App name: ${AppConfig.APP_NAME}\nVersion: ${BuildConfig.VERSION_NAME}\nBuild time: ${BuildConfig.BUILD_TIME}")
-            .setPositiveButton(R.string.btn_okay, null)
+            .setMessage(
+                "Application name: ${AppConfig.APP_NAME}\nVersion: ${BuildConfig.VERSION_NAME}\nBuild time: ${BuildConfig.BUILD_TIME}",
+            ).setPositiveButton(R.string.btn_okay, null)
             .showStyled()
     }
 

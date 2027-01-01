@@ -71,10 +71,10 @@
     <string name="settings_label_activity_start_notification">Activity start notification</string>
     <string name="settings_label_notifications">Notifications</string>
 
-    <!-- Security: App lock -->
+    <!-- Security: Application lock -->
     <string name="settings_key_manage_app_pin">manage_app_pin</string>
-    <string name="settings_label_set_app_pin">Set app PIN</string>
-    <string name="settings_label_change_app_pin">Change app PIN</string>
+    <string name="settings_label_set_app_pin">Set application PIN</string>
+    <string name="settings_label_change_app_pin">Change application PIN</string>
     <string name="app_lock_pin_key">app_pin</string>
     <string name="app_lock_title">Enter PIN</string>
     <string name="dialogue_app_pin_input_hint_new_pin">Enter a PIN (4–16 digits)</string>
@@ -140,13 +140,13 @@
     <string name="summary_import_backup">Load activities from a backup file.</string>
     <string name="summary_export_backup">Create a backup by exporting all activities to a file.</string>
     <string name="summary_export_csv">Export activities to a human-readable CSV file.</string>
-    <string name="summary_privacy_policy">View in-app privacy policy.</string>
-    <string name="summary_app_licence">View in-app licence.</string>
+    <string name="summary_privacy_policy">View in-application privacy policy.</string>
+    <string name="summary_app_licence">View in-application licence.</string>
     <string name="summary_oss_licences">Licences for open source libraries used in Daymark.</string>
     <string name="summary_app_updater">Update Daymark to the latest version.</string>
     <string name="summary_app_version">View the current build and version of the application.</string>
     <string name="summary_app_changelog">View all changes made in the application.</string>
-    <string name="summary_donate">View how to donate to Daymark\'s lead app developer</string>
+    <string name="summary_donate">View how to donate to Daymark\'s lead application developer</string>
     <string name="summary_app_source_code">View Daymark\'s source code on GitHub.</string>
 
 
@@ -261,25 +261,25 @@
     <!-- Dialogue: Reset -->
     <string name="settings_key_reset">reset_app</string>
     <string name="settings_label_reset">Reset</string>
-    <string name="settings_reset_done">App data has been reset to defaults.</string>
+    <string name="settings_reset_done">Application data has been reset to defaults.</string>
     <string name="settings_reset_confirm">Are you sure that you would like to reset the application\'s data to its default state (activities, categories and tags)?</string>
 
-    <!-- Dialogue: App updater -->
+    <!-- Dialogue: Application updater -->
     <string name="settings_label_app_updater">Updater</string>
     <string name="settings_label_app_auto_updater">Downloading Daymark update</string>
     <string name="settings_key_app_updater">app_updater</string>
     <string name="settings_key_auto_app_updater">auto_check_updates</string>
     <string name="updater_status_checking">Checking for updates…</string>
-    <string name="updater_status_up_to_date">App is up to date</string>
+    <string name="updater_status_up_to_date">Application is up to date</string>
     <string name="updater_status_update_available">New version available: %1$s</string>
     <string name="updater_btn_check">Check for updates</string>
     <string name="updater_btn_update">Update now</string>
     <string name="updater_downloading">Downloading update…</string>
     <string name="updater_error_no_apk">No APK found in the latest release.</string>
 
-    <!-- Dialogue: App version -->
+    <!-- Dialogue: Application version -->
     <string name="settings_key_app_version">view_app_version</string>
-    <string name="settings_label_app_version">App version</string>
+    <string name="settings_label_app_version">Application version</string>
 
     <!-- Dialogue: Changelog -->
     <string name="settings_key_app_changelog">view_app_changelog</string>
@@ -297,17 +297,17 @@
     <string name="notification_period_today">today</string>
     <string name="toast_item_saved">Saved.</string>
     <string name="toast_item_deleted">Deleted.</string>
-    <string name="toast_settings_imported">App data has been restored</string>
+    <string name="toast_settings_imported">Application data has been restored</string>
     <string name="toast_settings_exported">Backup saved successfully</string>
     <string name="toast_csv_exported">CSV exported successfully</string>
     <string name="toast_app_lock_backup_save_failed">Failed to save backup</string>
-    <string name="toast_app_lock_pin_removal">App PIN removed</string>
+    <string name="toast_app_lock_pin_removal">Application PIN removed</string>
     <string name="toast_app_lock_pin_invalid">PIN validation failed</string>
     <string name="toast_app_lock_unavailable_app">No application is available to open this link</string>
     <string name="toast_app_lock_pin_required">PIN is required</string>
     <string name="toast_app_lock_pin_mismatch">PINs do not match</string>
     <string name="toast_app_lock_pin_action">Please enter a PIN between 4 and 16 digits</string>
-    <string name="toast_app_lock_pin_set_success">App PIN set</string>
+    <string name="toast_app_lock_pin_set_success">Application PIN set</string>
 
     <!-- Feedback: Errors/hints -->
     <string name="hint_new_item_name">Name</string>
