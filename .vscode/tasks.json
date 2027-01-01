@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Launch Android app (emulator)",
+      "label": "Launch Android application (emulator)",
       "type": "shell",
       "command": "bash",
       "args": [
@@ -19,14 +19,14 @@
       "dependsOn": [
         "Start Android emulator",
         "Wait for Android emulator",
-        "Install Android app (emulator)",
-        "Verify Android app installation"
+        "Install Android application (emulator)",
+        "Verify Android application installation"
       ],
       "dependsOrder": "sequence",
       "problemMatcher": []
     },
     {
-      "label": "Launch Android app (connected device)",
+      "label": "Launch Android application (connected device)",
       "type": "shell",
       "command": "bash",
       "args": [
@@ -42,14 +42,14 @@
       },
       "dependsOn": [
         "Verify connected Android device",
-        "Install Android app (connected device)",
-        "Verify Android app installation"
+        "Install Android application (connected device)",
+        "Verify Android application installation"
       ],
       "dependsOrder": "sequence",
       "problemMatcher": []
     },
     {
-      "label": "Launch Android app (auto)",
+      "label": "Launch Android application (auto)",
       "type": "shell",
       "command": "${workspaceFolder}/tools/run-android.sh",
       "options": {
@@ -64,7 +64,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Install Android app (emulator)",
+      "label": "Install Android application (emulator)",
       "type": "shell",
       "command": "./gradlew",
       "args": [
@@ -73,7 +73,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Install Android app (connected device)",
+      "label": "Install Android application (connected device)",
       "type": "shell",
       "command": "./gradlew",
       "args": [
@@ -84,12 +84,12 @@
       "problemMatcher": []
     },
     {
-      "label": "Verify Android app installation",
+      "label": "Verify Android application installation",
       "type": "shell",
       "command": "bash",
       "args": [
         "-c",
-        "\"$ADB_COMMAND\" shell pm list packages | grep -q \"$APP_PACKAGE_NAME\" && echo \"App is installed: $APP_PACKAGE_NAME\" || echo \"App is NOT installed: $APP_PACKAGE_NAME\""
+        "\"$ADB_COMMAND\" shell pm list packages | grep -q \"$APP_PACKAGE_NAME\" && echo \"Application is installed: $APP_PACKAGE_NAME\" || echo \"Application is NOT installed: $APP_PACKAGE_NAME\""
       ],
       "options": {
         "env": {

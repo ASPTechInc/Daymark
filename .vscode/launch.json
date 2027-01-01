@@ -2,25 +2,25 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run Android app (emulator)",
+      "name": "Run Android application (emulator)",
       "type": "node-terminal",
       "request": "launch",
-      "command": "echo Starting Android app...",
-      "preLaunchTask": "Launch Android app (emulator)"
+      "command": "echo Starting Android application...",
+      "preLaunchTask": "Launch Android application (emulator)"
     },
     {
-      "name": "Run Android app (connected device)",
+      "name": "Run Android application (connected device)",
       "type": "node-terminal",
       "request": "launch",
-      "command": "echo Starting Android app...",
-      "preLaunchTask": "Launch Android app (connected device)"
+      "command": "echo Starting Android application...",
+      "preLaunchTask": "Launch Android application (connected device)"
     },
     {
-      "name": "Run Android app (automatically detect device)",
+      "name": "Run Android application (automatically detect device)",
       "type": "node-terminal",
       "request": "launch",
-      "command": "echo Starting Android app...",
-      "preLaunchTask": "Launch Android app (auto)"
+      "command": "echo Starting Android application...",
+      "preLaunchTask": "Launch Android application (auto)"
     },
     {
       "name": "Stop Android emulator",
