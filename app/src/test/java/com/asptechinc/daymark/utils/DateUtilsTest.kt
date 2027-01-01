@@ -7,7 +7,8 @@ import java.time.LocalDateTime
 class DateUtilsTest {
     @Test
     fun testRelativeDateText_Past() {
-        val now = LocalDateTime.now()
+        // Use a fixed date because the day after a shorter month differs (e.g., Dec 31st -> Nov 30th)
+        val now = LocalDateTime.of(2026, 8, 17, 12, 0)
 
         assertEquals("1 day ago", relativeDateText(now.minusDays(1), now))
         assertEquals("2 days ago", relativeDateText(now.minusDays(2), now))
