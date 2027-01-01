@@ -22,12 +22,13 @@ class ActivityRepositoryTest {
     }
 
     @Test
-    fun `add activity should call dao insert`() =
+    fun `add activity should insert it at the end`() =
         runTest {
             val activity = Activity(activityName = "Test Activity", notes = "Notes", startDateTime = LocalDateTime.now())
+            whenever(activityDao.getNextPosition()).thenReturn(4)
             whenever(activityDao.insert(any())).thenReturn(1L)
             repository.add(activity)
-            verify(activityDao).insert(activity)
+            verify(activityDao).insert(activity.copy(position = 4))
         }
 
     @Test

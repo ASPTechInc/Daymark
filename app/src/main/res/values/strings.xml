@@ -12,6 +12,8 @@
     <!-- Menu actions (top-level) -->
     <string name="menu_more">More details</string>
     <string name="menu_drag">Drag to reorder</string>
+    <string name="menu_done">Done</string>
+    <string name="screen_rearrange">Rearrange</string>
     <string name="menu_filter">Filter</string>
     <string name="menu_sort">Sort</string>
     <string name="menu_search">Search</string>
@@ -163,6 +165,8 @@
     <string name="btn_clear">Clear</string>
     <string name="btn_start_date">Start date</string>
     <string name="btn_end_date">End date</string>
+    <string name="btn_no_end_date">No end date</string>
+    <string name="btn_clear_end_date_description">Clear end date</string>
 
 
     <!-- Dialogues -->

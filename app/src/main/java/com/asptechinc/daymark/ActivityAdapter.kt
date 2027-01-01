@@ -25,15 +25,18 @@ import java.time.LocalDateTime
 class ActivityAdapter(
     private val onMenuClick: (Int, Int) -> Unit,
     private val onStartDrag: (RecyclerView.ViewHolder) -> Unit,
+    private val onDragModeChanged: (Boolean) -> Unit,
     var isGridLayout: Boolean = false,
 ) : ListAdapter<Activity, ActivityAdapter.DayViewHolder>(ActivityDiffCallback()) {
     var tags = mutableListOf<Tag>()
     var categories = mutableListOf<Category>()
     var isDragModeEnabled = false
+        private set
 
     fun toggleDragMode() {
         isDragModeEnabled = !isDragModeEnabled
         notifyItemRangeChanged(0, itemCount)
+        onDragModeChanged(isDragModeEnabled)
     }
 
     override fun onBindViewHolder(

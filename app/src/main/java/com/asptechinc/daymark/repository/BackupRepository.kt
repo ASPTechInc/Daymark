@@ -8,6 +8,7 @@ import com.asptechinc.daymark.data.CategoryDao
 import com.asptechinc.daymark.data.TagDao
 import com.asptechinc.daymark.models.Activity
 import com.asptechinc.daymark.models.Category
+import com.asptechinc.daymark.models.ListOptions
 import com.asptechinc.daymark.models.Tag
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -23,6 +24,7 @@ import java.time.LocalDateTime
 /**
  * Data class representing the full state of the application for backup/restore purposes.
  *
+ * @property listOptions The filter and sort order of the activity list. Backups made before it was added have none.
  * @property formatVersion Used to handle schema changes in the JSON export over time.
  */
 @Serializable
@@ -31,6 +33,7 @@ data class BackupState(
     var categories: MutableList<Category>,
     var tags: MutableList<Tag>,
     var formatVersion: Int = AppConfig.BACKUP_FORMAT_VERSION,
+    var listOptions: ListOptions = ListOptions(),
 )
 
 /**
@@ -40,11 +43,14 @@ class BackupRepository(
     private val activityDao: ActivityDao,
     private val categoryDao: CategoryDao,
     private val tagDao: TagDao,
+    private val listOptionsRepository: ListOptionsRepository,
 ) {
     private val json =
         Json {
             encodeDefaults = true
             ignoreUnknownKeys = true
+            // A sort order that this version does not know becomes the default one
+            coerceInputValues = true
         }
 
     suspend fun loadBackupState(): BackupState {
@@ -52,7 +58,7 @@ class BackupRepository(
         val categories = categoryDao.getAll().toMutableList()
         val tags = tagDao.getAll().toMutableList()
 
-        return BackupState(activities, categories, tags)
+        return BackupState(activities, categories, tags, listOptions = listOptionsRepository.load())
     }
 
     suspend fun saveBackupState(state: BackupState) {
@@ -64,6 +70,15 @@ class BackupRepository(
         activityDao.insertAll(state.activities)
         categoryDao.insertAll(state.categories)
         tagDao.insertAll(state.tags)
+
+        // A filter for a category or tag that no longer exists would hide every activity
+        val options = state.listOptions
+        listOptionsRepository.save(
+            options.copy(
+                categoryId = options.categoryId?.takeIf { id -> state.categories.any { it.id == id } },
+                tagId = options.tagId?.takeIf { id -> state.tags.any { it.id == id } },
+            ),
+        )
     }
 
     suspend fun exportStateToJson(): String {
@@ -75,6 +90,7 @@ class BackupRepository(
             put("activities", json.encodeToJsonElement(state.activities))
             put("tags", json.encodeToJsonElement(state.tags))
             put("categories", json.encodeToJsonElement(state.categories))
+            put("listOptions", json.encodeToJsonElement(state.listOptions))
         }.toString()
     }
 
@@ -93,7 +109,11 @@ class BackupRepository(
                 root["tags"]?.let { json.decodeFromJsonElement<MutableList<Tag>>(it) }
                     ?: mutableListOf()
 
-            BackupState(activities, categories, tags, version)
+            val listOptions =
+                root["listOptions"]?.let { json.decodeFromJsonElement<ListOptions>(it) }
+                    ?: ListOptions()
+
+            BackupState(activities, categories, tags, version, listOptions)
         } catch (e: Exception) {
             Log.e("BackupRepository", "Error parsing settings state", e)
             null

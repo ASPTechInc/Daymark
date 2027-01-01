@@ -12,6 +12,7 @@ import android.view.MenuItem
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.EditText
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
@@ -33,6 +34,7 @@ import com.asptechinc.daymark.data.AppDatabase
 import com.asptechinc.daymark.models.Activity
 import com.asptechinc.daymark.models.SortOrder
 import com.asptechinc.daymark.repository.ActivityRepository
+import com.asptechinc.daymark.repository.ListOptionsRepository
 import com.asptechinc.daymark.repository.MetadataRepository
 import com.asptechinc.daymark.ui.MainViewModel
 import com.asptechinc.daymark.utils.NotificationHelper
@@ -71,7 +73,12 @@ class MainActivity : AppCompatActivity() {
         val database = AppDatabase.getDatabase(application)
         val activityRepository = ActivityRepository(database.activityDao())
         val metadataRepository = MetadataRepository(database.categoryDao(), database.tagDao())
-        MainViewModel.Factory(application, activityRepository, metadataRepository)
+        MainViewModel.Factory(
+            application,
+            activityRepository,
+            metadataRepository,
+            ListOptionsRepository(application),
+        )
     }
 
     var editingIndex = -1
@@ -96,6 +103,14 @@ class MainActivity : AppCompatActivity() {
     private var emptyStateContainer: android.view.View? = null
     private var itemTouchHelper: ItemTouchHelper? = null
     private var temporaryList: MutableList<Activity>? = null
+    private var isMovePending = false
+
+    // Only enabled in rearrange mode, so that Back works as usual the rest of the time
+    private val leaveRearrangeModeOnBack =
+        object : OnBackPressedCallback(false) {
+            override fun handleOnBackPressed() = adapter.toggleDragMode()
+        }
+    private var duplicatedPosition: Int? = null
 
     val prefs by lazy { getSharedPreferences(AppConfig.SETTINGS_PREFS, MODE_PRIVATE)!! }
 
@@ -140,6 +155,7 @@ class MainActivity : AppCompatActivity() {
         FreeDroidWarn.showWarningOnUpgrade(this, BuildConfig.VERSION_CODE)
 
         showMainContent()
+        onBackPressedDispatcher.addCallback(this, leaveRearrangeModeOnBack)
         observeViewModel()
 
         handleIntent(intent)
@@ -182,7 +198,11 @@ class MainActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.visibleActivities.collectLatest { activities ->
-                        adapter.submitList(activities)
+                        adapter.submitList(activities) {
+                            // A copy of the topmost activity would otherwise be added out of sight
+                            duplicatedPosition?.let { listView?.scrollToPosition(it) }
+                            duplicatedPosition = null
+                        }
 
                         val isEmpty = activities.isEmpty()
                         listView?.visibility =
@@ -247,13 +267,10 @@ class MainActivity : AppCompatActivity() {
                 val activity = adapter.currentList[position]
                 when (menuId) {
                     R.id.edit -> editCounter(position)
-                    R.id.duplicate ->
-                        viewModel.addActivity(
-                            activity.copy(
-                                id = 0,
-                                position = adapter.itemCount,
-                            ),
-                        )
+                    R.id.duplicate -> {
+                        duplicatedPosition = position
+                        viewModel.duplicateActivity(activity)
+                    }
 
                     R.id.share -> shareCounter(position)
                     R.id.archive -> viewModel.archiveActivity(activity)
@@ -261,7 +278,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }, { viewHolder ->
                 itemTouchHelper?.startDrag(viewHolder)
-            })
+            }, ::rearrangeModeChanged)
 
         listView?.apply {
             adapter = this@MainActivity.adapter
@@ -286,6 +303,8 @@ class MainActivity : AppCompatActivity() {
                         val from = viewHolder.bindingAdapterPosition
                         val to = target.bindingAdapterPosition
                         if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) return false
+                        // The adapter shows a move a moment later. Until then its positions are old
+                        if (isMovePending) return false
 
                         // Use a temporary list to track reordering during the drag gesture.
                         // We use adapter.submitList() for immediate UI feedback.
@@ -299,9 +318,35 @@ class MainActivity : AppCompatActivity() {
                                 from,
                                 to,
                             )
-                        adapter.submitList(temporaryList?.toList())
+
+                        // The list would otherwise scroll along with the topmost item when it moves
+                        val layout = recyclerView.layoutManager as LinearLayoutManager
+                        val first = layout.findFirstVisibleItemPosition()
+                        val offset =
+                            layout.findViewByPosition(first)?.let {
+                                layout.getDecoratedTop(it) - recyclerView.paddingTop
+                            } ?: 0
+
+                        isMovePending = true
+                        adapter.submitList(temporaryList?.toList()) {
+                            isMovePending = false
+                            if (from == first || to == first) {
+                                layout.scrollToPositionWithOffset(first, offset)
+                            }
+                        }
                         return true
                     }
+
+                    // The default scrolls by the old positions. onMove does it instead
+                    override fun onMoved(
+                        recyclerView: RecyclerView,
+                        viewHolder: RecyclerView.ViewHolder,
+                        fromPos: Int,
+                        target: RecyclerView.ViewHolder,
+                        toPos: Int,
+                        x: Int,
+                        y: Int,
+                    ) = Unit
 
                     override fun clearView(
                         recyclerView: RecyclerView,
@@ -327,6 +372,12 @@ class MainActivity : AppCompatActivity() {
         itemTouchHelper?.attachToRecyclerView(listView!!)
     }
 
+    private fun rearrangeModeChanged(isEnabled: Boolean) {
+        leaveRearrangeModeOnBack.isEnabled = isEnabled
+        supportActionBar?.title = if (isEnabled) getString(R.string.screen_rearrange) else title
+        invalidateOptionsMenu()
+    }
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.activity_main_menu, menu)
         return true
@@ -349,6 +400,12 @@ class MainActivity : AppCompatActivity() {
             }
 
         sortItem.setIcon(iconRes)
+
+        val isRearranging = adapter.isDragModeEnabled
+        menu.findItem(R.id.doneButton).isVisible = isRearranging
+        menu.findItem(R.id.searchButton).isVisible = !isRearranging
+        menu.findItem(R.id.filterButton).isVisible = !isRearranging
+        sortItem.isVisible = !isRearranging
         return super.onPrepareOptionsMenu(menu)
     }
 
@@ -419,12 +476,20 @@ class MainActivity : AppCompatActivity() {
         if (key == "layout_mode_index") {
             updateLayoutConfiguration()
         }
+        if (key == ListOptionsRepository.LIST_OPTIONS_KEY) {
+            viewModel.reloadListOptions()
+        }
 
         adapter.notifyItemRangeChanged(0, adapter.itemCount)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
         when (item.itemId) {
+            R.id.doneButton -> {
+                if (adapter.isDragModeEnabled) adapter.toggleDragMode()
+                true
+            }
+
             R.id.searchButton -> {
                 showSearchDialogue()
                 true
@@ -800,7 +865,6 @@ class MainActivity : AppCompatActivity() {
                 archived = archived,
                 categoryId = categoryId,
                 tagIds = tagIds.toMutableList(),
-                position = adapter.itemCount,
             )
 
         viewModel.addActivity(newActivity)

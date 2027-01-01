@@ -28,7 +28,7 @@ Coordinates data between repositories and the main UI.
 #### Filtering and Sorting (`filterAndSort`)
 The core logic for processing the activity list based on user preferences.
 - **Search**: Case-insensitive matching on activity names.
-- **Filters**: Supports category, single-tag, month, year and status (archived/completed).
+- **Filters**: Supports category, single-tag, month, year and status (archived/completed). `ListOptionsRepository` saves the filters and sort order between launches and `BackupRepository` includes them in backups.
 - **Sorting**:
     - **Name**: Alphabetical (A-Z or Z-A).
     - **Category**: Alphabetical by category name.
@@ -42,5 +42,5 @@ The core logic for processing the activity list based on user preferences.
 ### Smooth Reordering
 To ensure a glitch-free drag-and-drop experience:
 1. **Local State**: A `temporaryList` in `MainActivity` tracks movements immediately via `submitList()`.
-2. **Deferred Persistence**: The database is only updated when the user releases the item (`clearView`).
+2. **Deferred Persistence**: The database is only updated when the user releases the item (`clearView`). Activities hidden by a filter keep their places.
 3. **Smart Diffing**: The `ActivityAdapter` ignores position changes when comparing "content", so the final sync from the database doesn't trigger a secondary "swap" animation.

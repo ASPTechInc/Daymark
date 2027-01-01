@@ -41,7 +41,8 @@ class NewActivity : AppCompatActivity() {
     lateinit var startDateTime: LocalDateTime
 
     lateinit var endDateButton: Button
-    lateinit var endDateTime: LocalDateTime
+    private lateinit var clearEndDateButton: Button
+    private var endDateTime: LocalDateTime? = null
 
     private lateinit var archivedCheckBox: MaterialCheckBox
     private lateinit var categoryDropdown: AutoCompleteTextView
@@ -111,31 +112,19 @@ class NewActivity : AppCompatActivity() {
                 text = formatDate(startDateTime)
             }
 
-        // End date
+        // End date (optional)
         endDateTime =
             IntentCompat.getSerializableExtra(intent, "endDateTime", LocalDateTime::class.java)
-                ?: LocalDateTime.now()
 
-        val endDateDialog =
-            DatePickerDialog(
-                this,
-                { _, year, month, day ->
-                    endDateTime = datePicked(year, month + 1, day)
-                    endDateButton.text = formatDate(endDateTime)
-                },
-                endDateTime.year,
-                endDateTime.monthValue - 1,
-                endDateTime.dayOfMonth,
-            )
+        endDateButton = findViewById(R.id.endDateButton)
+        endDateButton.setOnClickListener { showEndDateDialogue() }
 
-        endDateButton =
-            findViewById<Button>(R.id.endDateButton).apply {
-                setOnClickListener {
-                    endDateDialog.show()
-                }
-
-                text = formatDate(endDateTime)
-            }
+        clearEndDateButton = findViewById(R.id.clearEndDateButton)
+        clearEndDateButton.setOnClickListener {
+            endDateTime = null
+            updateEndDateButtons()
+        }
+        updateEndDateButtons()
 
         archivedCheckBox = findViewById(R.id.archived_checkbox)
         archivedCheckBox.isChecked = intent.getBooleanExtra("archived", false)
@@ -165,7 +154,8 @@ class NewActivity : AppCompatActivity() {
         // Save button
         val saveButton = findViewById<Button>(R.id.saveButton)
         saveButton.setOnClickListener {
-            if (endDateTime.isBefore(startDateTime)) {
+            // Only the days count, because a picked date has no time but a new activity starts now
+            if (endDateTime?.toLocalDate()?.isBefore(startDateTime.toLocalDate()) == true) {
                 Toast
                     .makeText(
                         this,
@@ -201,6 +191,25 @@ class NewActivity : AppCompatActivity() {
             setResult(RESULT_CANCELED)
             finish()
         }
+    }
+
+    private fun showEndDateDialogue() {
+        val initialDate = endDateTime ?: maxOf(startDateTime, LocalDateTime.now())
+        DatePickerDialog(
+            this,
+            { _, year, month, day ->
+                endDateTime = datePicked(year, month + 1, day)
+                updateEndDateButtons()
+            },
+            initialDate.year,
+            initialDate.monthValue - 1,
+            initialDate.dayOfMonth,
+        ).show()
+    }
+
+    private fun updateEndDateButtons() {
+        endDateButton.text = endDateTime?.let(::formatDate) ?: getString(R.string.btn_no_end_date)
+        clearEndDateButton.visibility = if (endDateTime == null) View.GONE else View.VISIBLE
     }
 
     private fun loadInitialDataFromDb(

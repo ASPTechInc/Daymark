@@ -17,6 +17,7 @@ import com.asptechinc.daymark.config.AppConfig
 import com.asptechinc.daymark.data.AppDatabase
 import com.asptechinc.daymark.models.Activity
 import com.asptechinc.daymark.repository.BackupRepository
+import com.asptechinc.daymark.repository.ListOptionsRepository
 import com.asptechinc.daymark.ui.settings.AboutSettingsHandler
 import com.asptechinc.daymark.ui.settings.BackupSettingsHandler
 import com.asptechinc.daymark.ui.settings.CalculatorSettingsHandler
@@ -63,6 +64,7 @@ class SettingsActivity : AppCompatActivity() {
                 database.activityDao(),
                 database.categoryDao(),
                 database.tagDao(),
+                ListOptionsRepository(requireContext()),
             )
         }
 

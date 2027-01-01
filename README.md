@@ -286,13 +286,15 @@ Daymark provides two widgets to keep your milestones visible without opening the
 
 - Click the **Floating action button (+)** to create a new activity.
 - Enter a name, optional notes and choose a start date.
+- Choose an end date if the activity has one. **Clear** removes it again.
 - Use the **Ellipsis (⋮)** on any activity card to access the **Edit** screen.
 
 ### Activity actions
 
-- **Long Press**: activates reorder mode. Drag items to change their position in the list.
+- **Long Press**: activates rearrange mode. Drag items to change their position in the list. Tap the
+  tick in the top bar or go back to finish.
 - **Menu Options**:
-    - **Duplicate**: creates a copy of an existing activity.
+    - **Duplicate**: creates a copy of an existing activity and places it directly before the original.
     - **Share**: exports the details of an activity as plain text to other applications.
     - **Archive**: Hide completed activities from the main list.
     - **Reset**: Set the start date to "Now" and clear the end date.
@@ -303,7 +305,10 @@ Use the top toolbar to find specific activities:
 
 - **Search**: Search by activity name.
 - **Filter**: Narrow down the list by category, month, year or status (archived or completed).
-- **Sort**: Toggle between manual reordering and alphabetical sorting.
+- **Sort**: Toggle between manual reordering and sorting by name, category or date. Dragging an
+  activity changes the list back to the manual order.
+
+The filter and sort order stay on when you close the application.
 
 ### Notifications
 
@@ -315,7 +320,8 @@ enabled, Daymark will alert you the moment an activity reaches its scheduled com
 ## Data storage & Backup
 
 - **JSON backup**: A full technical backup of your database, perfect for restoring data on a new
-  device.
+  device. It includes the filter and sort order of the activity list, which are applied again on
+  import.
 - **CSV export**: A human-readable export that allows you to view your data in spreadsheet software
   like Google Sheets or LibreOffice.
 - **Privacy**: All data remains on your device. Daymark does not use cloud storage or third-party

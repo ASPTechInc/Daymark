@@ -11,6 +11,7 @@ import com.asptechinc.daymark.models.ListOptions
 import com.asptechinc.daymark.models.SortOrder
 import com.asptechinc.daymark.models.Tag
 import com.asptechinc.daymark.repository.ActivityRepository
+import com.asptechinc.daymark.repository.ListOptionsRepository
 import com.asptechinc.daymark.repository.MetadataRepository
 import com.asptechinc.daymark.repository.initialActivities
 import com.asptechinc.daymark.repository.initialCategories
@@ -35,8 +36,9 @@ class MainViewModel(
     application: Application,
     private val repository: ActivityRepository,
     private val metadataRepository: MetadataRepository,
+    private val listOptionsRepository: ListOptionsRepository,
 ) : AndroidViewModel(application) {
-    val listOptions = MutableStateFlow(ListOptions())
+    val listOptions = MutableStateFlow(listOptionsRepository.load())
 
     private val allActivities = repository.allActivities
     val categories: StateFlow<List<Category>> =
@@ -162,7 +164,7 @@ class MainViewModel(
     }
 
     /**
-     * Updates the current activity filters.
+     * Updates the current activity filters and remembers them for the next launch.
      *
      * @param categoryId Filter by a specific category ID or null for all categories.
      * @param tagId Filter by a specific tag ID (activity must contain this tag) or null for all tags.
@@ -179,7 +181,7 @@ class MainViewModel(
         showArchived: Boolean?,
         showCompleted: Boolean?,
     ) {
-        listOptions.update {
+        changeListOptions {
             it.copy(
                 categoryId = categoryId,
                 tagId = tagId,
@@ -191,33 +193,55 @@ class MainViewModel(
         }
     }
 
+    /** Changes the filter or sort order and remembers it for the next launch. */
+    private fun changeListOptions(change: (ListOptions) -> ListOptions) {
+        listOptions.update(change)
+        listOptionsRepository.save(listOptions.value)
+    }
+
+    /** Applies the saved options again after something else changed them, such as a backup import. */
+    fun reloadListOptions() {
+        listOptions.update { listOptionsRepository.load().copy(searchText = it.searchText) }
+    }
+
     fun setSortOrder(order: SortOrder) {
-        listOptions.update { it.copy(sortOrder = order) }
+        changeListOptions { it.copy(sortOrder = order) }
     }
 
     fun clearFilters() {
-        listOptions.value = ListOptions()
+        changeListOptions { ListOptions() }
     }
 
     fun addActivity(activity: Activity) =
         viewModelScope.launch {
-            val id = repository.add(activity)
-            AlarmHelper.scheduleActivityStartAlarm(
+            onActivityAdded(repository.add(activity), activity)
+        }
+
+    fun duplicateActivity(activity: Activity) =
+        viewModelScope.launch {
+            onActivityAdded(repository.duplicate(activity), activity)
+        }
+
+    private fun onActivityAdded(
+        id: Int,
+        activity: Activity,
+    ) {
+        AlarmHelper.scheduleActivityStartAlarm(
+            getApplication(),
+            id,
+            activity.activityName,
+            activity.startDateTime,
+        )
+        activity.endDateTime?.let { endTime ->
+            AlarmHelper.scheduleActivityEndAlarm(
                 getApplication(),
                 id,
                 activity.activityName,
-                activity.startDateTime,
+                endTime,
             )
-            activity.endDateTime?.let { endTime ->
-                AlarmHelper.scheduleActivityEndAlarm(
-                    getApplication(),
-                    id,
-                    activity.activityName,
-                    endTime,
-                )
-            }
-            WidgetUtils.updateAllWidgets(getApplication())
         }
+        WidgetUtils.updateAllWidgets(getApplication())
+    }
 
     fun updateActivity(activity: Activity) =
         viewModelScope.launch {
@@ -257,13 +281,14 @@ class MainViewModel(
             WidgetUtils.updateAllWidgets(getApplication())
         }
 
+    /**
+     * Saves the order of [activities] after a drag. Activities hidden by the filter keep their
+     * places. The list changes to the manual order, as another one would undo the drag.
+     */
     fun reorderActivities(activities: List<Activity>) =
         viewModelScope.launch {
-            val updatedActivities =
-                activities.mapIndexed { index, activity ->
-                    activity.copy(position = index)
-                }
-            repository.addAll(updatedActivities)
+            repository.reorder(activities)
+            setSortOrder(SortOrder.POSITION)
             WidgetUtils.updateAllWidgets(getApplication())
         }
 
@@ -271,11 +296,12 @@ class MainViewModel(
         private val application: Application,
         private val repository: ActivityRepository,
         private val metadataRepository: MetadataRepository,
+        private val listOptionsRepository: ListOptionsRepository,
     ) : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             if (modelClass.isAssignableFrom(MainViewModel::class.java)) {
                 @Suppress("UNCHECKED_CAST")
-                return MainViewModel(application, repository, metadataRepository) as T
+                return MainViewModel(application, repository, metadataRepository, listOptionsRepository) as T
             }
             throw IllegalArgumentException("Unknown ViewModel class")
         }

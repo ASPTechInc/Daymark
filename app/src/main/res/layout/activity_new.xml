@@ -206,7 +206,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/layout_dimension_24"
                 android:baselineAligned="false"
-                android:gravity="center_vertical"
+                android:gravity="top"
                 android:orientation="horizontal">
 
                 <!-- Start date -->
@@ -257,6 +257,16 @@
                         android:text="@string/btn_end_date"
                         android:textColor="?attr/colorOnPrimaryContainer"
                         app:backgroundTint="?attr/colorPrimaryContainer" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/clearEndDateButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/btn_clear_end_date_description"
+                        android:text="@string/btn_clear"
+                        android:textColor="?attr/colorPrimary"
+                        android:visibility="gone" />
                 </LinearLayout>
             </LinearLayout>
 
