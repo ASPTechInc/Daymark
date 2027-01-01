@@ -7,9 +7,10 @@
     - [Code formatting](#code-formatting)
     - [Code analysis](#code-analysis)
     - [Gradle tools](#gradle-tools)
-- [Updating app version notes](#updating-app-version-notes)
+- [Using a different GitHub account from VS Code](#using-a-different-github-account-from-vs-code)
+- [Updating application version notes](#updating-application-version-notes)
 - [Releasing the application notes](#releasing-the-application-notes)
-- [Resizing app logo for Android compatibility](#resizing-app-logo-for-android-compatibility)
+- [Resizing application logo for Android compatibility](#resizing-application-logo-for-android-compatibility)
     - [Creating the adaptive icon structure](#create-adaptive-icon-structure)
     - [Using GIMP to resize the logo](#using-gimp-to-resize-the-logo)
 - [Test GitHub workflows locally](#testing-github-workflows-locally)
@@ -40,7 +41,7 @@ Room is a robust SQLite abstraction provided by Android that is used for the app
 structured data entities.
 
 SharedPreferences is a key-value storage used for application settings and user preferences like
-storing and retrieving theme mode index and storing app lock
+storing and retrieving theme mode index and storing application lock
 
 ---
 
@@ -150,13 +151,57 @@ Automatically fix formatting:
 
 ---
 
-## Updating app version notes
+## Using a different GitHub account from VS Code
 
-To update the app to a higher version:
+The GitHub CLI (`gh`) and VS Code store their logins separately, so `gh` and Git can use one account while VS Code
+stays signed in to another.
 
-1. Insert a new entry in the [CHANGELOG.md](/CHANGELOG.md) for the new app version.
-2. In [app's build.gradle](/app/build.gradle) file, increment `versionCode` to the next number and
-   update `versionName` with the new version of the app.
+1. In your browser, sign in to GitHub as the account that has access to this repository. Then log in with `gh` and make
+   Git use that login:
+
+   ```bash
+   gh auth login --hostname github.com --git-protocol https --web
+   gh auth setup-git
+   ```
+
+2. Check the account. The remote should start with `https://github.com/`; with `git@github.com:`, your SSH key decides
+   the account instead.
+
+   ```bash
+   gh auth status
+   git remote -v
+   ```
+
+3. Set the commit author for this repository only, because logging in does not change it:
+
+   ```bash
+   git config user.name "Your Name"
+   git config user.email "you@example.com"
+   ```
+
+If Git still uses the wrong account:
+
+- **VS Code supplies a separate login:** add these to your VS Code _user_ settings (not `.vscode/`) and open a new
+  terminal. Extensions stay signed in.
+
+  ```json
+  "github.gitAuthentication": false,
+  "git.terminalAuthentication": false
+  ```
+
+- **A token overrides `gh`:** if `gh auth status` mentions `GH_TOKEN` or `GITHUB_TOKEN`, run
+  `unset GH_TOKEN GITHUB_TOKEN` and remove it from your shell's startup file.
+- **`gh` has several accounts:** choose one with `gh auth switch --user USERNAME`.
+
+---
+
+## Updating application version notes
+
+To update the application to a higher version:
+
+1. Insert a new entry in the [CHANGELOG.md](/CHANGELOG.md) for the new application version.
+2. In [application's build.gradle](/app/build.gradle) file, increment `versionCode` to the next number and
+   update `versionName` with the new version of the application.
 3. Add a text file to the `changelogs` directory for the Fastlane metadata in
    [fastlane/metadata/android/en-GB/changelogs](/fastlane/metadata/android/en-GB/changelogs). The
    name of the text file should be a number higher than the current number of the existing text
@@ -166,7 +211,7 @@ To update the app to a higher version:
 
 ## Releasing the application notes
 
-A keystore is used to store the signing key required for Android app releases.
+A keystore is used to store the signing key required for Android application releases.
 
 ### Create a keystore file
 
@@ -200,7 +245,9 @@ to `keystore.properties`. Then, update the values of the variables - `storeFile`
 
 ### Create environment secrets in GitHub repository
 
-The following secrets should be created. Their values should match the values used above.
+In **Settings --> Environments**, create an environment called `release` and add the following secrets
+to it. Do not add them as repository secrets because the approval described in the next section only
+protects secrets stored in the `release` environment. Their values should match the values used above.
 
 ```txt
 KEY_ALIAS
@@ -210,7 +257,22 @@ KEYSTORE_FILE_NAME
 KEYSTORE_PASSWORD
 ```
 
-### Create app release
+### Require approval for each release
+
+With this, the signing key cannot be used until a reviewer agrees, even if someone manages to push a tag. In
+**Settings --> Environments --> release**:
+
+1. Tick **Required reviewers**, add yourself (and anyone else who may approve) and save.
+2. Leave **Prevent self-review** off if you are the only maintainer. Otherwise, you could not approve your
+   releases.
+3. Untick **Allow administrators to bypass configured protection rules**.
+4. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a tag rule `v*`.
+
+After you push a version tag, the workflow stops at **Waiting for review**. Open it under **Actions**,
+check that the tag and commit are yours, then choose **Review deployments --> release --> Approve and
+deploy**.
+
+### Create application release
 
 Push a tag matching the pattern `v*` to the `main` branch. The
 [release.yml](/.github/workflows/release.yml) GitHub workflow will then automatically build the
@@ -250,7 +312,7 @@ it first.
 
 ---
 
-## Resizing app logo for Android compatibility
+## Resizing application logo for Android compatibility
 
 ### Create adaptive icon structure
 
@@ -322,7 +384,7 @@ where a launcher specifically requests the round variant.
 
 ---
 
-#### Step 3. Create a white background for the app icon
+#### Step 3. Create a white background for the application icon
 
 Create:
 
