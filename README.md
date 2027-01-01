@@ -136,6 +136,21 @@ notifications.
 |:-------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|:---------------------------------------------------------------------------:|:-:
 | <img src="assets/screenshots/light-theme/changelog-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/open-source-licence-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/app-version-dialogue-light.png" /> | |
 
+### Retake the screenshots
+
+After changing the interface, run this to replace the screenshots:
+
+```bash
+./scripts/take_screenshots.sh
+```
+
+It installs the debug build on an Android emulator, opens every screen and removes the application afterwards.
+It needs the Android SDK, Python 3 and Pillow (`python3 -m pip install Pillow`).
+If a screen is added or renamed, update the list in [`scripts/screenshots_app.py`](scripts/screenshots_app.py).
+
+The picture of the activity list widget has to be taken by hand, because only a person can put a widget on the
+home screen.
+
 ---
 
 ## Requirements
