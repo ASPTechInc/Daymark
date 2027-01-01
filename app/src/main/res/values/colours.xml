@@ -25,7 +25,7 @@
     <color name="surface_variant">#F2DDE8</color>
     <color name="on_surface_variant">#52424C</color>
 
-    <!-- Navigation / App bar -->
+    <!-- Navigation / Application bar -->
     <color name="surface_container">#F8EAF2</color>
     <color name="on_surface_container">#2D1E27</color>
     <color name="navbar_icon">#6B4D5D</color>

@@ -48,7 +48,7 @@ class BackupSettingsHandler(
 
                 if (state != null) {
                     // Handle imports from different backup formats so that migrations
-                    // and data from older app versions can be processed correctly.
+                    // and data from older application versions can be processed correctly.
                     when (state.formatVersion) {
                         1 -> repository.saveBackupState(state)
                         else -> throw UnsupportedBackupVersionException()

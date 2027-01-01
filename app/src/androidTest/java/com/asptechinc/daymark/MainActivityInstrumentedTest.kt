@@ -57,7 +57,7 @@ class MainActivityInstrumentedTest {
 
     @Test
     fun useAppContext() {
-        // Context of the app under test.
+        // Context of the application under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals("com.asptechinc.daymark", appContext.packageName)
     }

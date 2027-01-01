@@ -136,7 +136,7 @@ class MainActivity : AppCompatActivity() {
 
         // Show an alert dialogue with a deprecation warning informing
         // users that the developer is not going to provide verification
-        // to build FOSS apps
+        // to build FOSS applications
         FreeDroidWarn.showWarningOnUpgrade(this, BuildConfig.VERSION_CODE)
 
         showMainContent()

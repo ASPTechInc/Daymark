@@ -9,7 +9,7 @@ import com.asptechinc.daymark.utils.i18n
 import java.time.LocalDateTime
 
 /**
- * Initial data loaded on first app launch
+ * Initial data loaded on first application launch
  */
 fun initialActivities(context: Context): MutableList<Activity> {
     val now = LocalDateTime.now()

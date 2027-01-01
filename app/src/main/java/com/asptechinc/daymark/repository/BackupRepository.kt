@@ -34,7 +34,7 @@ data class BackupState(
 )
 
 /**
- * Repository responsible for importing/exporting app data as JSON and managing backup versioning.
+ * Repository responsible for importing/exporting application data as JSON and managing backup versioning.
  */
 class BackupRepository(
     private val activityDao: ActivityDao,

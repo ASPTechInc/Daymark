@@ -8,7 +8,7 @@ import com.asptechinc.daymark.ActivitiesListWidgetProvider
 
 object WidgetUtils {
     fun updateAllWidgets(context: Context) {
-        Log.i("WidgetUtils", "Updating all app widgets")
+        Log.i("WidgetUtils", "Updating all application widgets")
 
         // Broadcast update intent to refresh widget providers and their collection data
         val updateIntent =

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Base application theme -->
-    <!-- App theme -->
+    <!-- Application theme -->
     <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customise your theme here -->
         <!-- Primary -->
@@ -32,7 +32,7 @@
         <item name="colorSurfaceVariant">@color/surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
 
-        <!-- App bar / navigation -->
+        <!-- Application bar / navigation -->
         <item name="android:windowBackground">@color/surface</item>
         <item name="toolbarStyle">@style/AppToolbar</item>
         <item name="actionOverflowMenuStyle">@style/AppTheme.PopupOverlay</item>
@@ -61,9 +61,9 @@
         <item name="colorOnInfo">@color/on_info</item>
     </style>
 
-    <!-- App theme -->
+    <!-- Application theme -->
 
-    <!-- App theme -->
+    <!-- Application theme -->
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar">
         <item name="colorControlNormal">?attr/colorOnSurfaceContainer</item>
         <item name="titleTextColor">?attr/colorOnSurfaceContainer</item>
@@ -71,13 +71,13 @@
         <item name="iconTint">?attr/colorOnSurfaceContainer</item>
     </style>
 
-    <!-- Theme: App toolbar -->
+    <!-- Theme: Application toolbar -->
     <style name="AppToolbar" parent="Widget.Material3.Toolbar">
         <item name="android:background">?attr/colorSurfaceContainer</item>
         <item name="titleTextColor">?attr/colorOnSurfaceContainer</item>
     </style>
 
-    <!-- App theme: Popup menu -->
+    <!-- Application theme: Popup menu -->
     <style name="Widget.AppTheme.PopupMenu" parent="Widget.Material3.PopupMenu">
         <item name="android:popupBackground">@color/surface_container</item>
         <item name="android:background">@color/surface_container</item>
@@ -86,7 +86,7 @@
         <item name="itemTextAppearance">?attr/textAppearanceBodyMedium</item>
     </style>
 
-    <!-- App theme: Popup overlay -->
+    <!-- Application theme: Popup overlay -->
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.Material3">
         <item name="popupMenuStyle">@style/Widget.AppTheme.PopupMenu</item>
         <item name="colorSurface">@color/surface_container</item>
@@ -103,7 +103,7 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <!-- Theme: App PIN -->
+    <!-- Theme: Application PIN -->
     <style name="Widget.Daymark.AppLockKeyButton" parent="Widget.Material3.Button.TonalButton">
         <item name="android:textSize">28sp</item>
         <item name="android:insetTop">0dp</item>

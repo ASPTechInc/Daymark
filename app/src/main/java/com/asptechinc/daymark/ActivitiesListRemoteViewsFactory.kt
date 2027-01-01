@@ -12,7 +12,7 @@ import kotlinx.coroutines.runBlocking
 import java.time.LocalDateTime
 
 /**
- * Factory class that acts as the data adapter for the 4x4 App Widget ListView.
+ * Factory class that acts as the data adapter for the 4x4 Application Widget ListView.
  *
  * Since widgets run in a separate process, this class retrieves data from Room
  * and maps it to [RemoteViews].

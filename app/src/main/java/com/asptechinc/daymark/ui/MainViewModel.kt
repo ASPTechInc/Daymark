@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDateTime
 
 /**
- * Central ViewModel for managing the main activity list, filtering, and sorting.
+ * Central ViewModel for managing the main activity list, filtering and sorting.
  *
  * It coordinates data between [ActivityRepository] and [MetadataRepository] (categories/tags).
  */
@@ -68,7 +68,7 @@ class MainViewModel(
     /**
      * Applies the current [ListOptions] (search, filter, sort) to the list of activities.
      *
-     * This logic filters activities by name, category, tags, and date/status. It then
+     * This logic filters activities by name, category, tags and date/status. It then
      * sorts the resulting list based on the selected [SortOrder].
      *
      * For date sorting, activities with null end dates are treated as:
@@ -164,12 +164,12 @@ class MainViewModel(
     /**
      * Updates the current activity filters.
      *
-     * @param categoryId Filter by a specific category ID, or null for all categories.
-     * @param tagId Filter by a specific tag ID (activity must contain this tag), or null for all tags.
-     * @param month Filter by start month (1-12), or null for any month.
-     * @param year Filter by start year, or null for any year.
-     * @param showArchived true to show only archived, false for only unarchived, or null for both.
-     * @param showCompleted true for completed only, false for ongoing only, or null for both.
+     * @param categoryId Filter by a specific category ID or null for all categories.
+     * @param tagId Filter by a specific tag ID (activity must contain this tag) or null for all tags.
+     * @param month Filter by start month (1-12) or null for any month.
+     * @param year Filter by start year or null for any year.
+     * @param showArchived true to show only archived, false for only unarchived or null for both.
+     * @param showCompleted true for completed only, false for ongoing only or null for both.
      */
     fun updateFilters(
         categoryId: Int?,

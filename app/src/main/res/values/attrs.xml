@@ -10,7 +10,7 @@
     <attr name="colorSecondaryContainer" format="color" />
     <attr name="colorOnSecondary" format="color" />
 
-    <!-- App bar / navigation -->
+    <!-- Application bar / navigation -->
     <attr name="colorOnSurfaceContainer" format="color" />
     <attr name="colorOnNavbar" format="color" />
     <attr name="colorAppLockContainer" format="color" />

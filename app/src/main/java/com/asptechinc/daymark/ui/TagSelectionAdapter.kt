@@ -15,7 +15,7 @@ import com.google.android.material.checkbox.MaterialCheckBox
  * Adapter for selecting tags in a searchable list.
  *
  * This adapter uses [ListAdapter] for efficient list updates and supports filtering tags
- * based on a search query. It maintains its own state of selected tag IDs.
+ * based on a search query. It maintains its state of selected tag IDs.
  *
  * @param allTags The full list of available tags to choose from.
  * @param initiallySelectedIds A set of IDs for tags that should be selected by default.
