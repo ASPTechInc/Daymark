@@ -3,7 +3,7 @@
 Last updated: 11-08-2026
 
 Daymark is a free and open source software (FOSS) Android application.
-This privacy policy explains what data the app handles and how.
+This privacy policy explains what data the application handles and how.
 
 ## Summary
 
@@ -14,15 +14,15 @@ This privacy policy explains what data the app handles and how.
 
 ## Data We Process
 
-Daymark stores user-created app content, such as:
+Daymark stores user-created application content, such as:
 
 - Activity names and notes
 - Dates and date ranges
 - Categories and tags
-- Optional app lock PIN
-- App settings and preferences
+- Optional application lock PIN
+- Application settings and preferences
 
-This data is stored locally using Android app storage (SharedPreferences for settings/state).
+This data is stored locally using Android application storage (SharedPreferences for settings/state).
 
 ## Backup and Restore
 
@@ -49,7 +49,7 @@ sharing exported backups.
 
 ## Children
 
-Daymark is a general-purpose productivity app and is not specifically directed to children.
+Daymark is a general-purpose productivity application and is not specifically directed to children.
 
 ## Open Source Transparency
 
@@ -59,7 +59,7 @@ Because Daymark is FOSS, you can inspect the source code to verify data handling
 
 ## Changes to This Policy
 
-This policy may be updated over time to reflect app changes.
+This policy may be updated over time to reflect application changes.
 The latest version is kept in this repository.
 
 ## Contact

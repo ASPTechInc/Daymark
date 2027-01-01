@@ -14,7 +14,7 @@
 - [Features](#features)
 - [Screenshots](#screenshots)
 - [Requirements](#requirements)
-- [Setup and installation](#setting-up-and-running-the-kotlin-android-app)
+- [Setup and installation](#setting-up-and-running-the-kotlin-android-application)
 - [Running the application](#running-the-application)
 - [Testing the application](#testing-the-application)
 - [Releasing the application](#releasing-the-application)
@@ -44,21 +44,21 @@ notifications.
 
 ## Features
 
-|   | Feature                   | Description                                                                         |
-|---|:--------------------------|:------------------------------------------------------------------------------------|
-| ✅ | **Activity tracking**     | Create day counters for activities, events, milestones and reminders.               |
-| ✅ | **Date range support**    | Optional end dates to track durations in addition to single-day events.             |
-| ✅ | **Relative time display** | View time as "3 weeks ago" or "in 2 months" based on your preferences.              |
-| ✅ | **Home screen widgets**   | **1x1 Quick add** for fast entry and **4x4 list** to view all counters at a glance. |
-| ✅ | **Rich notifications**    | Get notified on your device the moment an activity reaches its end date.            |
-| ✅ | **Data sovereignty**      | Export your data to human-readable **CSV** or technical **JSON** formats.           |
-| ✅ | **Flexible viewing**      | Switch between **List** and **Grid** layouts to suit your style.                    |
-| ✅ | **Privacy lock**          | Protect your data with an optional **App PIN** (between 4 and 16 digits).           |
-| ✅ | **Organisation**          | Use **Categories** and **Tags** to keep your activities organised.                  |
-| ✅ | **Reorder & sort**        | Manually **drag-and-drop** activities or sort them alphabetically.                  |
-| ✅ | **Quick item actions**    | Edit, duplicate, share, archive and delete via simple menus.                        |
-| ✅ | **Modern UI**             | Full **Material 3** interface with support for **Dynamic Colour** and Dark Mode.    |
-| ✅ | **Offline-first**         | No tracking, no ads and no internet connection required for core features.          |
+|     | Feature                   | Description                                                                         |
+| --- | :------------------------ | :---------------------------------------------------------------------------------- |
+| ✅   | **Activity tracking**     | Create day counters for activities, events, milestones and reminders.               |
+| ✅   | **Date range support**    | Optional end dates to track durations in addition to single-day events.             |
+| ✅   | **Relative time display** | View time as "3 weeks ago" or "in 2 months" based on your preferences.              |
+| ✅   | **Home screen widgets**   | **1x1 Quick add** for fast entry and **4x4 list** to view all counters at a glance. |
+| ✅   | **Rich notifications**    | Get notified on your device the moment an activity reaches its end date.            |
+| ✅   | **Data sovereignty**      | Export your data to human-readable **CSV** or technical **JSON** formats.           |
+| ✅   | **Flexible viewing**      | Switch between **List** and **Grid** layouts to suit your style.                    |
+| ✅   | **Privacy lock**          | Protect your data with an optional **Application PIN** (between 4 and 16 digits).   |
+| ✅   | **Organisation**          | Use **Categories** and **Tags** to keep your activities organised.                  |
+| ✅   | **Reorder & sort**        | Manually **drag-and-drop** activities or sort them alphabetically.                  |
+| ✅   | **Quick item actions**    | Edit, duplicate, share, archive and delete via simple menus.                        |
+| ✅   | **Modern UI**             | Full **Material 3** interface with support for **Dynamic Colour** and Dark Mode.    |
+| ✅   | **Offline-first**         | No tracking, no ads and no internet connection required for core features.          |
 
 ### Future features
 
@@ -70,8 +70,8 @@ notifications.
 
 ### Dark mode
 
-|                         **Landing screen**                          |                              **Activity menu actions**                              |                         **Activity list widget**                          |                       **App lock screen**                        |
-|:-------------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|:-------------------------------------------------------------------------:|:----------------------------------------------------------------:|
+|                          **Landing screen**                         |                              **Activity menu actions**                              |                          **Activity list widget**                         |                   **Application lock screen**                    |
+| :-----------------------------------------------------------------: | :---------------------------------------------------------------------------------: | :-----------------------------------------------------------------------: | :--------------------------------------------------------------: |
 | <img src="assets/screenshots/dark-theme/landing-screen-dark.png" /> | <img src="assets/screenshots/dark-theme/activity-dialogue-menu-actions-dark.png" /> | <img src="assets/screenshots/dark-theme/widget-activity-list-dark.png" /> | <img src="assets/screenshots/dark-theme/lock-screen-dark.png" /> |
 
 |                        **New activity screen (1)**                        |                        **New activity screen (2)**                        |                        **Edit activity screen (1)**                        |                        **Edit activity screen (2)**                        |
@@ -90,22 +90,22 @@ notifications.
 |:---------------------------------------------------------------------:|:---------------------------------------------------------------------:|:---------------------------------------------------------------------:|:---------------------------------------------------------------------:|
 | <img src="assets/screenshots/dark-theme/settings-screen1-dark.png" /> | <img src="assets/screenshots/dark-theme/settings-screen2-dark.png" /> | <img src="assets/screenshots/dark-theme/settings-screen3-dark.png" /> | <img src="assets/screenshots/dark-theme/settings-screen4-dark.png" /> |
 
-|                        **Settings screen (5)**                        |                         **Set theme dialogue**                          |                         **App layout dialogue**                          |                       **Set app PIN dialogue**                        |
-|:---------------------------------------------------------------------:|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:---------------------------------------------------------------------:|
+|                        **Settings screen (5)**                        |                          **Set theme dialogue**                         |                     **Application layout dialogue**                      |                    **Set application PIN dialogue**                   |
+| :-------------------------------------------------------------------: | :---------------------------------------------------------------------: | :----------------------------------------------------------------------: | :-------------------------------------------------------------------: |
 | <img src="assets/screenshots/dark-theme/settings-screen5-dark.png" /> | <img src="assets/screenshots/dark-theme/set-theme-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/app-layout-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/set-pin-dialogue-dark.png" /> |
 
-|                         **Storage & backup**                          |                              **Clear all activities**                              |                         **Reset app dialogue**                          |                         **App updater dialogue**                          |
-|:---------------------------------------------------------------------:|:----------------------------------------------------------------------------------:|:-----------------------------------------------------------------------:|:-------------------------------------------------------------------------:|
+|                          **Storage & backup**                         |                              **Clear all activities**                              |                      **Reset application dialogue**                     |                      **Application updater dialogue**                     |
+| :-------------------------------------------------------------------: | :--------------------------------------------------------------------------------: | :---------------------------------------------------------------------: | :-----------------------------------------------------------------------: |
 | <img src="assets/screenshots/dark-theme/storage-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/clear-all-activities-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/reset-app-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/app-updater-dialogue-dark.png" /> |
 
-|                         **Changelog dialogue**                          |                              **OS licence dialogue**                              |                         **App version dialogue**                          | |
+|                         **Changelog dialogue**                          |                              **OS licence dialogue**                              |                         **Application version dialogue**                          | |
 |:-----------------------------------------------------------------------:|:---------------------------------------------------------------------------------:|:-------------------------------------------------------------------------:|:-:|
 | <img src="assets/screenshots/dark-theme/changelog-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/open-source-licence-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/app-version-dialogue-dark.png" /> | |
 
 ### Light mode
 
-|                          **Landing screen**                           |                               **Activity menu actions**                               |                          **Activity list widget**                           |                        **App lock screen**                         |
-|:---------------------------------------------------------------------:|:-------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------:|:------------------------------------------------------------------:|
+|                           **Landing screen**                          |                               **Activity menu actions**                               |                           **Activity list widget**                          |                    **Application lock screen**                     |
+| :-------------------------------------------------------------------: | :-----------------------------------------------------------------------------------: | :-------------------------------------------------------------------------: | :----------------------------------------------------------------: |
 | <img src="assets/screenshots/light-theme/landing-screen-light.png" /> | <img src="assets/screenshots/light-theme/activity-dialogue-menu-actions-light.png" /> | <img src="assets/screenshots/light-theme/widget-activity-list-light.png" /> | <img src="assets/screenshots/light-theme/lock-screen-light.png" /> |
 
 |                         **New activity screen (1)**                         |                         **New activity screen (2)**                         |                         **Edit activity screen (1)**                         |                         **Edit activity screen (2)**                         |
@@ -124,15 +124,15 @@ notifications.
 |:-----------------------------------------------------------------------:|:-----------------------------------------------------------------------:|:-----------------------------------------------------------------------:|:-----------------------------------------------------------------------:|
 | <img src="assets/screenshots/light-theme/settings-screen1-light.png" /> | <img src="assets/screenshots/light-theme/settings-screen2-light.png" /> | <img src="assets/screenshots/light-theme/settings-screen3-light.png" /> | <img src="assets/screenshots/light-theme/settings-screen4-light.png" /> |
 
-|                         **Settings screen (5)**                         |                          **Set theme dialogue**                           |                          **App layout dialogue**                           |                          **Set app PIN dialogue**                           |
-|:-----------------------------------------------------------------------:|:-------------------------------------------------------------------------:|:--------------------------------------------------------------------------:|:---------------------------------------------------------------------------:|
+|                         **Settings screen (5)**                         |                           **Set theme dialogue**                          |                      **Application layout dialogue**                       |                       **Set application PIN dialogue**                      |
+| :---------------------------------------------------------------------: | :-----------------------------------------------------------------------: | :------------------------------------------------------------------------: | :-------------------------------------------------------------------------: |
 | <img src="assets/screenshots/light-theme/settings-screen5-light.png" /> | <img src="assets/screenshots/light-theme/set-theme-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/app-layout-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/set-app-pin-dialogue-light.png" /> |
 
-|                          **Storage & backup**                           |                               **Clear all activities**                               |                          **Reset app dialogue**                           |                          **App updater dialogue**                           |
-|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------:|:---------------------------------------------------------------------------:|
+|                           **Storage & backup**                          |                               **Clear all activities**                               |                       **Reset application dialogue**                      |                       **Application updater dialogue**                      |
+| :---------------------------------------------------------------------: | :----------------------------------------------------------------------------------: | :-----------------------------------------------------------------------: | :-------------------------------------------------------------------------: |
 | <img src="assets/screenshots/light-theme/storage-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/clear-all-activities-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/reset-app-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/app-updater-dialogue-light.png" /> |
 
-|                          **Changelog dialogue**                           |                               **OS licence dialogue**                               |                          **App version dialogue**                           | |
+|                          **Changelog dialogue**                           |                               **OS licence dialogue**                               |                          **Application version dialogue**                           | |
 |:-------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|:---------------------------------------------------------------------------:|:-:
 | <img src="assets/screenshots/light-theme/changelog-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/open-source-licence-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/app-version-dialogue-light.png" /> | |
 
@@ -146,7 +146,7 @@ notifications.
 
 ---
 
-## Setting up and running the Kotlin Android app
+## Setting up and running the Kotlin Android application
 
 ### 1. Install Java (JDK)
 
@@ -206,7 +206,7 @@ VS Code can be downloaded from https://code.visualstudio.com/download.
 - [Kotlin (by JetBrains or the Kotlin Language extension)](https://marketplace.visualstudio.com/items?itemName=fwcd.kotlin)
 - [Extension Pack for Java (Microsoft)](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)
 
-#### Launch app
+#### Launch application
 
 1. Open VS Code command palette using `Ctrl` + `Shift` + `P`.
 
@@ -214,19 +214,19 @@ VS Code can be downloaded from https://code.visualstudio.com/download.
    Run button (upper-left)
 
 2. Pick any of the following launch configurations from the list:
-    - **Run Android app (emulator)**
+    - **Run Android application (emulator)**
 
-      > This calls the **Launch Android app (emulator)** task, which will start the emulator and run
-      > the app.
+      > This calls the **Launch Android application (emulator)** task, which will start the emulator and run
+      > the application.
 
-    - **Run Android app (connected device)**
+    - **Run Android application (connected device)**
 
-      > This calls the **Launch Android app (connected device)** task, which will run the app on a
+      > This calls the **Launch Android application (connected device)** task, which will run the application on a
       > connected device.
 
-    - **Run Android app (automatically detect device)**
+    - **Run Android application (automatically detect device)**
 
-      > This calls the **Launch Android app (auto)** task, which will run the app on an
+      > This calls the **Launch Android application (auto)** task, which will run the application on an
       > automatically detected device.
 
     - **Stop Android emulator**
@@ -261,9 +261,9 @@ branch will trigger a build and create a draft release with signed APKs.
 
 ### Home screen widgets
 
-Daymark provides two widgets to keep your milestones visible without opening the app:
+Daymark provides two widgets to keep your milestones visible without opening the application:
 
-- **Quick add (1x1)**: Tapping this opens the app directly to the "New Activity" screen.
+- **Quick add (1x1)**: Tapping this opens the application directly to the "New Activity" screen.
 - **Activity list (4x4)**: Displays a scrollable list of your active counters with their relative
   time.
 
@@ -278,7 +278,7 @@ Daymark provides two widgets to keep your milestones visible without opening the
 - **Long Press**: activates reorder mode. Drag items to change their position in the list.
 - **Menu Options**:
     - **Duplicate**: creates a copy of an existing activity.
-    - **Share**: exports the details of an activity as plain text to other apps.
+    - **Share**: exports the details of an activity as plain text to other applications.
     - **Archive**: Hide completed activities from the main list.
     - **Reset**: Set the start date to "Now" and clear the end date.
 
@@ -311,7 +311,7 @@ enabled, Daymark will alert you the moment an activity reaches its scheduled com
 ## F-Droid Metadata
 
 This project includes [Fastlane](https://docs.fastlane.tools/getting-started/android/metadata/)
-compatible metadata. This ensures that the app's listing, descriptions, and changelogs are
+compatible metadata. This ensures that the application's listing, descriptions and changelogs are
 maintained directly within source control for FOSS repository compatibility.
 
 Location: `fastlane/metadata/android/en-GB/`
@@ -334,7 +334,7 @@ Location: `fastlane/metadata/android/en-GB/`
 ## Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on code
-style, testing, and PR submission.
+style, testing and PR submission.
 
 For useful notes, refer to [DEVELOPER_NOTES.md](docs/DEVELOPER_NOTES.md)
 

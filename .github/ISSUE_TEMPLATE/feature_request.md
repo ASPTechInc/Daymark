@@ -29,7 +29,7 @@ Describe how you think the feature should work.
 ## Alternatives considered
 
 <!--
-What alternative solutions, features, or workarounds have you considered?
+What alternative solutions, features or workarounds have you considered?
 -->
 
 ## Additional context

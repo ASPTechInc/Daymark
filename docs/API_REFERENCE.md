@@ -28,7 +28,7 @@ Coordinates data between repositories and the main UI.
 #### Filtering and Sorting (`filterAndSort`)
 The core logic for processing the activity list based on user preferences.
 - **Search**: Case-insensitive matching on activity names.
-- **Filters**: Supports category, single-tag, month, year, and status (archived/completed).
+- **Filters**: Supports category, single-tag, month, year and status (archived/completed).
 - **Sorting**:
     - **Name**: Alphabetical (A-Z or Z-A).
     - **Category**: Alphabetical by category name.

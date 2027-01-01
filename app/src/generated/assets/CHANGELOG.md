@@ -3,7 +3,7 @@
 ### Features
 
 * **Activity start reminders**: Added notifications for the start of an activity with
-  customisable lead times (None, 1 week before, 1 day before, or On day of event).
+  customisable lead times (None, 1 week before, 1 day before or On day of event).
 * **Settings organisation**: Added a dynamic "Reminders" category in General Settings that
   only appears when notifications are enabled.
 * **Input validation**: Added a check to prevent saving activities with an end date that occurs
@@ -39,11 +39,11 @@ Full stable release of Daymark, a privacy-first day-counter application for Andr
 * **Data sovereignty**: Export activities to both JSON (for backup) and human-readable CSV
   formats.
 * **FOSS Readiness**: Integrated open source Fastlane-compatible metadata for F-Droid submission.
-* **Security**: Privacy lock with App PIN support to keep milestones secure.
+* **Security**: Privacy lock with Application PIN support to keep milestones secure.
 * **Modern UI**: Full Material 3 interface with support for Dynamic Colour theming (
   Light/Dark/System).
 * **Developer experience**:
     * Automated CI/CD via GitHub Actions for build verification.
     * Comprehensive logging and KDoc documentation for contributors.
     * Standardised layout and resource naming conventions.
-* **Onboarding**: Sample activities included on first app launch to help you get started.
+* **Onboarding**: Sample activities included on first application launch to help you get started.

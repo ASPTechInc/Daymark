@@ -41,11 +41,11 @@ daymark/
 └── tools/ ← Helper scripts
 ```
 
-## Android app package layout
+## Android application package layout
 
 ```markdown
 app/src/main/java/com/asptechinc/daymark/
-├── MainActivity.kt ← Main screen UI and app entry flow
+├── MainActivity.kt ← Main screen UI and application entry flow
 ├── NewActivity.kt ← Create/edit activity screen
 ├── SettingsActivity.kt ← Settings screen
 ├── ActivityAdapter.kt ← ListAdapter for activities

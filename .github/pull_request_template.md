@@ -6,7 +6,7 @@
 
 <!--
 Briefly describe what this pull request changes and why.
-Link any related issues, discussions, or proposals.
+Link any related issues, discussions or proposals.
 -->
 
 ## Related issue
@@ -31,7 +31,7 @@ Closes #
 <!--
 Describe how you tested these changes.
 For Android/Kotlin projects, mention relevant unit tests, instrumentation tests,
-manual testing, or build variants that were tested.
+manual testing or build variants that were tested.
 -->
 
 * [ ] Unit tests pass
@@ -55,7 +55,7 @@ Remove this section if it is not applicable.
 ## Breaking changes
 
 <!--
-Does this change break existing APIs, behaviour, configuration, or compatibility?
+Does this change break existing APIs, behaviour, configuration or compatibility?
 If yes, describe what users need to do.
 -->
 

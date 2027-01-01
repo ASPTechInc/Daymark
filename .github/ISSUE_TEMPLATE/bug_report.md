@@ -37,7 +37,7 @@ What actually happened?
 
 ## Environment
 
-* App version:
+* Application version:
 * Android version:
 * Device / emulator:
 * Build variant:
@@ -47,7 +47,7 @@ What actually happened?
 <!--
 If applicable, include relevant logs or a stack trace.
 
-Please remove passwords, API keys, tokens, personal information, or other
+Please remove passwords, API keys, tokens, personal information or other
 sensitive data before posting logs.
 -->
 
